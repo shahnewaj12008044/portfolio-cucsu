@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@tailwind utilities;
+
+/* === Animated Gradient Background ===
+   - Smoothly shifts colors across time
+   - Works in light & dark modes
+*/
+/* === Animated 3-Color Gradient === */
+
+/* global.css */
+body {
+  font-family: "Noto Sans Bengali","Hind Siliguri",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,"Noto Color Emoji";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+
+
+/* Navbar background gradient */
+.animated-gradient {
+  background: linear-gradient(
+    120deg,
+    #0a192f,  /* navy */
+    #00b894,  /* teal */
+  
+    #0a192f
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Brand text auto-contrast */
+.brand-contrast {
+  color: #fff;                 
+  mix-blend-mode: difference;  
+  display: inline-block;
+  transition: filter 200ms ease;
+  text-shadow: 0 0 2px rgba(0,0,0,0.35),
+               0 0 6px rgba(0,0,0,0.25);
+}
+
+.brand-contrast:hover {
+  filter: brightness(1.15) drop-shadow(0 0 8px rgba(255,255,255,0.45));
+}
+
+@supports not (mix-blend-mode: difference) {
+  .brand-contrast {
+    color: #111;
+    background: #ffefb6;
+    border-radius: .375rem;
+    padding: .125rem .375rem;
+    text-shadow: none;
+  }
+}
+
+
+
+
+
+/* === Reusable Buttons & Mobile Panel === */
+@layer components {
+  .btn-cta {
+    @apply bg-white text-black font-semibold px-4 py-2 rounded-xl shadow hover:shadow-md transition;
+  }
+
+  .mobile-panel {
+    @apply px-4 py-3 space-y-2;
+  }
+
+  .mobile-link {
+    @apply block rounded-lg px-3 py-2 text-neutral-800 dark:text-neutral-100 hover:bg-black/5 dark:hover:bg-white/5 transition;
+  }
+
+  .mobile-cta {
+    @apply block text-center font-semibold rounded-lg px-3 py-2 bg-gradient-to-r from-yellow-300 to-yellow-400 text-black hover:from-yellow-400 hover:to-yellow-500 transition;
+  }
+}
+/* Give space for the bottom bar on small screens */
+@media (max-width: 767px) {
+  body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0)); }
+}
